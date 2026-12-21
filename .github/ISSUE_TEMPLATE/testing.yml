@@ -1,0 +1,61 @@
+name: Staging test
+description: A change to test on staging, with the steps and what good looks like.
+title: "Test: "
+labels: ["testing"]
+body:
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      description: Pick the highest that applies. It decides who closes this issue.
+      options:
+        - "low: display or nothing changed"
+        - "medium: behaviour change, no money or access impact"
+        - "high: plan access, sign-in or permissions"
+        - "critical: money, Stripe, billing or deleting data"
+    validations:
+      required: true
+  - type: textarea
+    id: what-changed
+    attributes:
+      label: What changed
+      description: One or two lines in plain English, and the PR link.
+      placeholder: |
+        Workspace owners can now rename a workspace from Settings.
+        PR: https://github.com/team-lunova/drivio/pull/1234
+    validations:
+      required: true
+  - type: textarea
+    id: before-you-start
+    attributes:
+      label: Before you start
+      description: What the tester needs ready first.
+      placeholder: |
+        Staging test workspace: use your own.
+        Switches or flags needed: none.
+        Wait for the go-ahead comment before you start: yes or no.
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: One checkbox per step. Say what good looks like for each.
+      placeholder: |
+        - [ ] 1. Open Settings > Workspace. Good: the name field shows the current name.
+        - [ ] 2. Change the name and save. Good: a "Saved" message shows and the new name appears in the header.
+        - [ ] 3. Reload the page. Good: the new name is still there.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ### How to report
+        - Use your own staging test workspace.
+        - Stripe is in test mode. No real money moves.
+        - Post one comment with the result template from the pinned "How we test" issue.
+        - Set Status to **In review** on the Drivio testing board.
+        - Risk low or medium: close it yourself on a pass. We spot-check medium.
+        - Risk high: we check and close.
+        - Risk critical: we check, the product owner accepts and closes.
+        - Anything wrong: open a bug with the "Bug from testing" form and link it here.
