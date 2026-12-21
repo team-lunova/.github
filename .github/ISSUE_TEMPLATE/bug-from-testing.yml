@@ -1,0 +1,70 @@
+name: Bug from testing
+description: Something went wrong while testing a change on staging.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: input
+    id: test-issue
+    attributes:
+      label: Test issue
+      description: The staging test issue this came from.
+      placeholder: "#1346"
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      description: Pick the highest that applies.
+      options:
+        - "low: display or nothing changed"
+        - "medium: behaviour change, no money or access impact"
+        - "high: plan access, sign-in or permissions"
+        - "critical: money, Stripe, billing or deleting data"
+    validations:
+      required: true
+  - type: textarea
+    id: what-you-did
+    attributes:
+      label: What you did
+      description: The steps, in order, so we can do the same.
+      placeholder: |
+        1. Opened Settings > Workspace.
+        2. Changed the name and pressed Save.
+    validations:
+      required: true
+  - type: textarea
+    id: what-you-expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: what-you-saw
+    attributes:
+      label: What you saw
+      description: Copy any error message exactly.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Staging, browser or app version, and workspace name.
+      placeholder: "Staging, Chrome 131, workspace: Test Workspace A"
+    validations:
+      required: false
+  - type: input
+    id: when
+    attributes:
+      label: Date and time (UK)
+      placeholder: "21 Dec 2026, 14:30"
+    validations:
+      required: false
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here.
+    validations:
+      required: false
