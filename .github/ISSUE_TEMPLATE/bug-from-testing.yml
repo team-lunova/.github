@@ -1,7 +1,7 @@
 name: Bug from testing
 description: Something went wrong while testing a change on staging.
 title: "Bug: "
-labels: ["bug"]
+type: Bug
 body:
   - type: input
     id: test-issue
