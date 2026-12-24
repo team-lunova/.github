@@ -1,7 +1,7 @@
 name: Staging test
 description: A change to test on staging, with the steps and what good looks like.
 title: "Test: "
-labels: ["testing"]
+type: Staging test
 body:
   - type: dropdown
     id: risk
